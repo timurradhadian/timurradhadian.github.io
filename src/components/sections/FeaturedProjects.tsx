@@ -107,11 +107,12 @@ export function FeaturedProjects({
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => {
+            const isNda = Boolean(project.isNda);
             const title = getLocalized(project, "title", locale);
             const summary = getLocalized(project, "summary", locale);
             const thumbnail = project.thumbnailUrl || project.bannerImage;
             const isEven = index % 2 === 0;
-            const outcomes = getLocalizedArray(project, "keyOutcomes", locale);
+            const outcomes = isNda ? [] : getLocalizedArray(project, "keyOutcomes", locale);
             const hasOutcomes = outcomes && outcomes.length > 0;
 
             return (
@@ -170,21 +171,23 @@ export function FeaturedProjects({
 
                   {/* Action Buttons & Links */}
                   <div className="flex flex-wrap items-center gap-2.5 pt-2 text-xs">
-                    {/* Explicit Button to Open Full Project Details */}
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedProject(project);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-medium text-xs hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
-                    >
-                      <span className="icon-[lucide--file-text] size-3.5 inline-block" />
-                      <span>{dict.projects.viewDetails}</span>
-                    </button>
+                    {/* Explicit Button to Open Full Project Details (Hidden for NDA) */}
+                    {!isNda && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedProject(project);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 text-white font-medium text-xs hover:bg-zinc-800 transition-colors shadow-2xs cursor-pointer"
+                      >
+                        <span className="icon-[lucide--file-text] size-3.5 inline-block" />
+                        <span>{dict.projects.viewDetails}</span>
+                      </button>
+                    )}
 
-                    {/* Dedicated Outcomes & Summary Link Styled in Portfolio Theme (Only shown if outcomes exist) */}
-                    {hasOutcomes && (
+                    {/* Dedicated Outcomes & Summary Link Styled in Portfolio Theme (Hidden for NDA) */}
+                    {!isNda && hasOutcomes && (
                       <button
                         type="button"
                         onClick={(e) => {
@@ -203,7 +206,7 @@ export function FeaturedProjects({
                       </button>
                     )}
 
-                    {project.projectUrl && (
+                    {!isNda && project.projectUrl && (
                       <a
                         href={project.projectUrl}
                         target="_blank"
@@ -216,7 +219,7 @@ export function FeaturedProjects({
                       </a>
                     )}
 
-                    {project.githubUrl && (
+                    {!isNda && project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
@@ -241,7 +244,7 @@ export function FeaturedProjects({
                         fill
                         sizes="(max-width: 640px) 100vw, 50vw"
                         className={`object-cover transition-transform duration-500 ease-out group-hover:scale-104 ${
-                          project.isNda && ndaBlurEnabled
+                          isNda && ndaBlurEnabled
                             ? "filter blur-[2.5px] group-hover:blur-none"
                             : ""
                         }`}
