@@ -30,18 +30,8 @@ function isValidImageUrl(url: unknown): url is string {
   return typeof url === "string" && url.trim().length > 0;
 }
 
-function checkIsNda(p: Project | null | undefined): boolean {
-  if (!p) return false;
-  if (p.isNda) return true;
-  if (typeof p.slug === "string") {
-    const s = p.slug.toLowerCase();
-    return (
-      s.includes("industry-manufaktur") ||
-      s.includes("manufacturing") ||
-      s.includes("tanjung-kreasi")
-    );
-  }
-  return false;
+export function checkIsNda(p: Project | null | undefined): boolean {
+  return Boolean(p?.isNda);
 }
 
 function normalizeTechStack(techs: unknown): string[] {

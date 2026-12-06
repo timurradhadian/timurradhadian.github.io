@@ -9,7 +9,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { NdaBadge } from "@/components/ui/NdaBadge";
 import { getTechIcon } from "@/lib/tech-icons";
-import { ProjectDetailModal } from "@/components/ui/ProjectDetailModal";
+import { ProjectDetailModal, checkIsNda } from "@/components/ui/ProjectDetailModal";
 import { ProjectOutcomesModal } from "@/components/ui/ProjectOutcomesModal";
 
 interface FeaturedProjectsProps {
@@ -107,7 +107,7 @@ export function FeaturedProjects({
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, index) => {
-            const isNda = Boolean(project.isNda);
+            const isNda = checkIsNda(project);
             const title = getLocalized(project, "title", locale);
             const summary = getLocalized(project, "summary", locale);
             const thumbnail = project.thumbnailUrl || project.bannerImage;
@@ -140,7 +140,7 @@ export function FeaturedProjects({
                     <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-zinc-900 group-hover:text-zinc-700 transition-colors leading-tight">
                       {title}
                     </h3>
-                    {project.isNda && (
+                    {isNda && (
                       <span className="text-[10px] font-mono uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200/80 shrink-0">
                         NDA
                       </span>
@@ -261,7 +261,7 @@ export function FeaturedProjects({
                       </div>
                     )}
 
-                    {project.isNda && (
+                    {isNda && (
                       <div className="absolute top-3 right-3 z-10 pointer-events-none">
                         <NdaBadge label={dict.projects.ndaBadge} size="sm" />
                       </div>
