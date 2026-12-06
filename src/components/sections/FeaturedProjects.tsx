@@ -122,10 +122,14 @@ export function FeaturedProjects({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98 }}
-                whileHover={{ y: -2 }}
+                whileHover={isNda ? undefined : { y: -2 }}
                 transition={{ duration: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
-                onClick={() => setSelectedProject(project)}
-                className={`group relative py-7 sm:py-9 lg:py-10 cursor-pointer flex flex-col ${
+                onClick={() => {
+                  if (!isNda) setSelectedProject(project);
+                }}
+                className={`group relative py-7 sm:py-9 lg:py-10 ${
+                  isNda ? "cursor-default" : "cursor-pointer"
+                } flex flex-col ${
                   isEven ? "md:flex-row" : "md:flex-row-reverse"
                 } items-center gap-6 sm:gap-8 lg:gap-12`}
               >
